@@ -1,0 +1,1 @@
+create database clinica_bicho_saudavel charset utf8mb4
