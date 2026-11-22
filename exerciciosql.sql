@@ -40,6 +40,10 @@ quantidade_de_sessoes int not null default 1,
 valor_sessao decimal (10,2) not null);
 
   -- drop database clinica_bicho_saudavel
+  alter table animal add observacoes varchar(200);
+  alter table animal modify peso_kg decimal(5,2) not null;
+  alter table animal add check(peso_kg>0);
+  
   
   
 
