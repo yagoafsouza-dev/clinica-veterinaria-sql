@@ -44,6 +44,18 @@ valor_sessao decimal (10,2) not null);
   alter table animal modify peso_kg decimal(5,2) not null;
   alter table animal add check(peso_kg>0);
   
+  -- 1.6
+-- A tabela clinica precisa ser criada antes da tabela animal porque animal possui uma
+-- chave estrangeira que referencia clinica. O banco só aceita criar essa referência se a
+-- tabela de destino já existir. O mesmo vale para veterinario, que também deve existir
+-- antes de animal, e para tutor e animal, que devem existir antes de consulta.
+-- Em resumo, uma tabela só pode ser criada depois daquelas às quais faz referência.
+--
+-- Para remover as tabelas com DROP TABLE, a ordem deve ser a inversa: primeiro as tabelas
+-- que contêm chaves estrangeiras e, depois, as que são referenciadas. O MySQL não permite
+-- apagar uma tabela enquanto outra ainda depende dela.
+-- Ordem correta: consulta, tutor, animal, veterinario e, por último, clinica.
+  
   
   
 
