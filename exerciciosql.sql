@@ -55,7 +55,21 @@ valor_sessao decimal (10,2) not null);
 -- que contêm chaves estrangeiras e, depois, as que são referenciadas. O MySQL não permite
 -- apagar uma tabela enquanto outra ainda depende dela.
 -- Ordem correta: consulta, tutor, animal, veterinario e, por último, clinica.
-  
+
+insert into clinica (idclinica,nome,cidade)values
+(1, 'clinica barreiro', 'belo horizonte'),
+(2, 'clinica sao paulo', 'guarulhos'),
+(3, 'clinica alagoas', 'maceio'),
+(4, 'clinica amazonas', 'manaus'),
+(5, 'clinica vitoria', 'bahia');
+
+select * from clinica;
+
+update clinica
+set nome = 'clinica bahia', cidade = 'salvador'
+where idclinica = 5;
+
+
   
   
 
