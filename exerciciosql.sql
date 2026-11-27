@@ -80,6 +80,18 @@ insert into veterinario(idveterinario,nome,ano_formacao,especialidade) values
 
 select * from veterinario;
 
+insert into animal(idanimal,nome,especie,ano_de_nascimento,peso_kg,fk_idclinica,fk_idveterinario) values
+(1,'thor','cachorro',2020,6,1,1),
+(2,'luna','gato',2021,5,2,2),
+(3,'max','cachorro',2022,27.8,3,3),
+(4,'nina','cachorro',2019,7,4,4),
+(5,'rock','cachorro',2018,6,4,5),
+(6,'mingau','gato',2024,5,4,5),
+(7,'zeus','cachorro',2024,30.2,2,1),
+(8, 'mel', 'gato', 2023,6,1,3);
+
+select * from animal
+
 
 
 
