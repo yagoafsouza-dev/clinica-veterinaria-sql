@@ -90,14 +90,23 @@ insert into animal(idanimal,nome,especie,ano_de_nascimento,peso_kg,fk_idclinica,
 (7,'zeus','cachorro',2024,30.2,2,1),
 (8, 'mel', 'gato', 2023,6,1,3);
 
-select * from animal
+select * from animal;
+
+insert into tutor(idtutor,nome,email,cidade,telefone)values
+(1,'severino','severino22@gmail.com','salvador','1198452731'),
+(2,'adenor','denor33@gmail.com','belo horizonte','4477668891'),
+(3,'batista','batista69@gmail.com','guarulhos','3788996324'),
+(4,'leonardo','leo91@gmail.com', 'maceio','77214455778'),
+(5,'michel','michel345@gmail.com','contagem',null),
+(6,'jordan','jordan34@gmail.com','contagem',null);
+
+select * from tutor
 
 
 
 
 
-  
-  
+
 
 
 
