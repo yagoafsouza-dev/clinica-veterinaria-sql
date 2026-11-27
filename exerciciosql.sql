@@ -69,6 +69,20 @@ update clinica
 set nome = 'clinica bahia', cidade = 'salvador'
 where idclinica = 5;
 
+alter table veterinario rename column ano_formaçao to ano_formacao;
+
+insert into veterinario(idveterinario,nome,ano_formacao,especialidade) values
+(1, 'claudio',2000,'cardiologista'),
+(2, 'henrique',1995, 'dermatologista'),
+(3, 'flavio',1998,'neurologista'),
+(4, 'luiz',1993,'odontologista'),
+(5, 'marcelo',1992,'oncologista'); 
+
+select * from veterinario;
+
+
+
+
 
   
   
