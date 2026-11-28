@@ -149,6 +149,41 @@ insert into tutor(idtutor,nome,email,cidade,telefone) values
 -- Motivo: fk_idclinica é chave estrangeira de clinica(idclinica), e não existe clínica com id 99
 -- O banco só aceita um animal ligado a uma clínica que já exista.
 
+-- 3.0
+
+-- 3.1
+select nome, especie, ano_de_nascimento, peso_kg from animal;
+
+-- 3.2
+select nome, peso_kg as `peso em kg` from animal;
+
+-- 3.3
+select * from animal where ano_de_nascimento >= 2020;
+
+-- 3.4
+select * from animal where peso_kg between 3 and 25;
+
+-- 3.5
+select * from animal where nome like '%a';
+
+-- 3.6
+select * from veterinario where nome like '_a%';
+
+-- 3.7
+select * from tutor where telefone is null;
+
+-- 3.8
+select distinct cidade from tutor;
+
+-- 3.9
+select * from consulta order by valor_sessao desc limit 3;
+
+-- 3.10
+select count(*) as total_animais, avg(peso_kg) as media_peso,
+       max(peso_kg) as maior_peso, min(peso_kg) as menor_peso
+from animal;
+
+
 
 
 
