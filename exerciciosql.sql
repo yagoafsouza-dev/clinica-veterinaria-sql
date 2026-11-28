@@ -118,13 +118,21 @@ fk_idanimal,quantidade_de_sessoes,valor_sessao) values
 
 select * from consulta;
 
--- 2.7
+-- 2.6
 update consulta
 join animal on consulta.fk_idanimal=animal.idanimal
 set valor_sessao = valor_sessao *1.1
 where animal.fk_idclinica = 3;
 
-select * from consulta
+select * from consulta;
+
+
+-- 2.7
+update tutor
+set telefone ='4399765542'
+where email  = 'jordan34@gmail.com';
+
+select * from tutor
 
 
 
