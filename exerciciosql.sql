@@ -132,7 +132,16 @@ update tutor
 set telefone ='4399765542'
 where email  = 'jordan34@gmail.com';
 
-select * from tutor
+select * from tutor;
+
+insert into tutor(idtutor,nome,email,cidade,telefone) values
+(8,'severino','severino22@gmail.com','contagem','4499770022')
+
+-- 2.8
+-- explicacacao sobre o erro, o erro aconetece pois na hora da criacao da coluna
+-- eu coloquei a constraint UNIQUE que impossibilita q o valor ja escrito
+-- seja usado em qualquer tabela novamente.
+
 
 
 
