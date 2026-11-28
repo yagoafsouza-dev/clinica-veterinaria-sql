@@ -116,6 +116,14 @@ fk_idanimal,quantidade_de_sessoes,valor_sessao) values
 (9,'2026-07-19',5,8,7,130),
 (10,'2026-07-24',2,2,8,125);
 
+select * from consulta;
+
+-- 2.7
+update consulta
+join animal on consulta.fk_idanimal=animal.idanimal
+set valor_sessao = valor_sessao *1.1
+where animal.fk_idclinica = 3;
+
 select * from consulta
 
 
