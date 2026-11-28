@@ -133,15 +133,21 @@ set telefone ='4399765542'
 where email  = 'jordan34@gmail.com';
 
 select * from tutor;
-
-insert into tutor(idtutor,nome,email,cidade,telefone) values
-(8,'severino','severino22@gmail.com','contagem','4499770022')
-
 -- 2.8
+insert into tutor(idtutor,nome,email,cidade,telefone) values
+(8,'severino','severino22@gmail.com','contagem','4499770022');
+
+
 -- explicacacao sobre o erro, o erro aconetece pois na hora da criacao da coluna
 -- eu coloquei a constraint UNIQUE que impossibilita q o valor ja escrito
 -- seja usado em qualquer tabela novamente.
 
+
+-- 2.9
+ insert into animal (idanimal, nome, especie, ano_de_nascimento, peso_kg, fk_idclinica, fk_idveterinario)
+ values (9, 'teste', 'cachorro', 2022, 10, 99, 1);
+-- Motivo: fk_idclinica é chave estrangeira de clinica(idclinica), e não existe clínica com id 99
+-- O banco só aceita um animal ligado a uma clínica que já exista.
 
 
 
