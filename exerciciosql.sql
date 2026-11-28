@@ -1,3 +1,4 @@
+-- 1.1
 create database clinica_bicho_saudavel charset utf8mb4;
 use clinica_bicho_saudavel;
 create table clinica( 
@@ -5,12 +6,15 @@ idclinica int primary key auto_increment,
 nome varchar(80) not null unique,
 cidade varchar(30) not null); 
 
+-- 1.2
+
 create table veterinario(
 idveterinario int primary key auto_increment,
 nome varchar (80) not null,
 ano_formaçao int,
 especialidade varchar (30));
 
+-- 1.3
 create table animal(
 idanimal int primary key auto_increment,
 nome varchar (80) not null,
@@ -22,12 +26,14 @@ foreign key (fk_idclinica) references clinica(idclinica),
 fk_idveterinario int not null,
 foreign key (fk_idveterinario) references veterinario(idveterinario));
 
+
 create table tutor(
 idtutor int primary key auto_increment,
 nome varchar (80) not null,
 email varchar (50) not null unique,
 cidade varchar (50) not null,
 telefone varchar (20));
+
 
 create table consulta(
 idconsulta int primary key auto_increment,
@@ -40,22 +46,26 @@ quantidade_de_sessoes int not null default 1,
 valor_sessao decimal (10,2) not null);
 
   -- drop database clinica_bicho_saudavel
-  alter table animal add observacoes varchar(200);
+ -- 1.3
+ alter table animal add observacoes varchar(200);
+ -- 1.4
   alter table animal modify peso_kg decimal(5,2) not null;
+  -- 1.5
   alter table animal add check(peso_kg>0);
   
   -- 1.6
 -- A tabela clinica precisa ser criada antes da tabela animal porque animal possui uma
--- chave estrangeira que referencia clinica. O banco só aceita criar essa referência se a
+-- chave estrangeira que referencia clinica, O banco só aceita criar essa referência se a
 -- tabela de destino já existir. O mesmo vale para veterinario, que também deve existir
--- antes de animal, e para tutor e animal, que devem existir antes de consulta.
+-- antes de animal, e para tutor e animal, que devem existir antes de consulta
 -- Em resumo, uma tabela só pode ser criada depois daquelas às quais faz referência.
 --
 -- Para remover as tabelas com DROP TABLE, a ordem deve ser a inversa: primeiro as tabelas
 -- que contêm chaves estrangeiras e, depois, as que são referenciadas. O MySQL não permite
--- apagar uma tabela enquanto outra ainda depende dela.
+-- apagar uma tabela enquanto outra ainda depende dela
 -- Ordem correta: consulta, tutor, animal, veterinario e, por último, clinica.
 
+-- 2.1
 insert into clinica (idclinica,nome,cidade)values
 (1, 'clinica barreiro', 'belo horizonte'),
 (2, 'clinica sao paulo', 'guarulhos'),
@@ -71,6 +81,7 @@ where idclinica = 5;
 
 alter table veterinario rename column ano_formaçao to ano_formacao;
 
+-- 2.2
 insert into veterinario(idveterinario,nome,ano_formacao,especialidade) values
 (1, 'claudio',2000,'cardiologista'),
 (2, 'henrique',1995, 'dermatologista'),
@@ -80,6 +91,7 @@ insert into veterinario(idveterinario,nome,ano_formacao,especialidade) values
 
 select * from veterinario;
 
+-- 2.3
 insert into animal(idanimal,nome,especie,ano_de_nascimento,peso_kg,fk_idclinica,fk_idveterinario) values
 (1,'thor','cachorro',2020,6,1,1),
 (2,'luna','gato',2021,5,2,2),
@@ -91,6 +103,8 @@ insert into animal(idanimal,nome,especie,ano_de_nascimento,peso_kg,fk_idclinica,
 (8, 'mel', 'gato', 2023,6,1,3);
 
 select * from animal;
+
+-- 2.4
 
 insert into tutor(idtutor,nome,email,cidade,telefone)values
 (1,'severino','severino22@gmail.com','salvador','1198452731'),
