@@ -183,6 +183,58 @@ select count(*) as total_animais, avg(peso_kg) as media_peso,
        max(peso_kg) as maior_peso, min(peso_kg) as menor_peso
 from animal;
 
+-- 3.11
+select c.nome, count(a.idanimal) as total_animais
+from clinica c
+left join animal a on a.fk_idclinica = c.idclinica
+group by c.idclinica, c.nome;
+
+-- 3.12
+select c.nome, count(a.idanimal) as total_animais
+from clinica c
+left join animal a on a.fk_idclinica = c.idclinica
+group by c.idclinica, c.nome
+having count(a.idanimal) >= 2;
+
+-- 3.13
+select a.nome as animal, c.nome as clinica
+from animal a
+join clinica c on a.fk_idclinica = c.idclinica
+where a.peso_kg > 20;
+
+-- 3.14
+select t.nome as tutor, a.nome as animal, co.data_consulta
+from consulta co
+join tutor t on co.fk_idtutor = t.idtutor
+join animal a on co.fk_idanimal = a.idanimal;
+
+-- 3.15
+select t.nome, sum(co.quantidade_de_sessoes * co.valor_sessao) as total_gasto
+from tutor t
+join consulta co on co.fk_idtutor = t.idtutor
+group by t.idtutor, t.nome
+order by total_gasto desc;
+
+-- 3.16
+select * from tutor
+where idtutor not in (select fk_idtutor from consulta);
+
+-- 3.17
+select year(data_consulta) as ano, month(data_consulta) as mes,
+       sum(quantidade_de_sessoes * valor_sessao) as faturamento
+from consulta
+group by year(data_consulta), month(data_consulta)
+order by ano, mes;
+
+-- 3.18
+select a.nome as animal, v.nome as veterinario, sum(co.quantidade_de_sessoes) as total_sessoes
+from consulta co
+join animal a on co.fk_idanimal = a.idanimal
+join veterinario v on a.fk_idveterinario = v.idveterinario
+group by a.idanimal, a.nome, v.nome
+order by total_sessoes desc
+limit 1;
+
 
 
 
