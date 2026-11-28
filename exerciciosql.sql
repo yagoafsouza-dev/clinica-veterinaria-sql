@@ -100,7 +100,24 @@ insert into tutor(idtutor,nome,email,cidade,telefone)values
 (5,'michel','michel345@gmail.com','contagem',null),
 (6,'jordan','jordan34@gmail.com','contagem',null);
 
-select * from tutor
+select * from tutor;
+
+-- 2.5
+insert into consulta(idconsulta,data_consulta,fk_idtutor,
+fk_idanimal,quantidade_de_sessoes,valor_sessao) values
+(1,'2026-03-15',1,1,2,65.5),
+(2,'2026-03-18',2,2,1,50),
+(3,'2026-03-26',3,3,3,95),
+(4,'2026-04-27',4,4,5,85.5),
+(5,'2026-04-10',4,5,4,90),
+(6,'2026-05-12',4,6,7,70),
+(7,'2026-06-13',3,7,6,100),
+(8,'2026-06-18',5,8,8,75),
+(9,'2026-07-19',5,8,7,130),
+(10,'2026-07-24',2,2,8,125);
+
+select * from consulta
+
 
 
 
